@@ -96,6 +96,10 @@ else()
         endif()
     endif()
 
+    if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+	list(APPEND OPTIONS --host=aarch64-unknown-linux-gnueabi)
+    endif()
+
     if(NOT VCPKG_TARGET_IS_MINGW)
         list(APPEND OPTIONS --with-pic=yes)
     endif()

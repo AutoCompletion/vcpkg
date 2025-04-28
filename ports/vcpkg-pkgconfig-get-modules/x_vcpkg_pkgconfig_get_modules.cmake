@@ -21,6 +21,7 @@ function(x_vcpkg_pkgconfig_get_modules)
     endif()
 
     set(PKGCONFIG "${CURRENT_HOST_INSTALLED_DIR}/tools/pkgconf/pkgconf${VCPKG_HOST_EXECUTABLE_SUFFIX}")
+    #set(PKGCONFIG "pkgconf")
 
     set(backup_PKG_CONFIG_PATH "$ENV{PKG_CONFIG_PATH}")
 

@@ -15,12 +15,22 @@ elseif(VCPKG_TARGET_IS_LINUX)
       message("${PORT} currently requires the following libraries from the system package manager:\n    autoconf\n    automake\n    libtool\n\nIt can be installed with apt-get install autoconf automake libtool")
 endif()
 
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "x64")
 vcpkg_configure_make(
     SOURCE_PATH "${SOURCE_PATH}"
     AUTOCONFIG
     OPTIONS
-        --disable-binaries # no example programs (GPL, require libogg)
+        --host=x86_64-unknown-linux-gnu --with-pic --disable-binaries # no example programs (GPL, require libogg)
 )
+elseif(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+vcpkg_configure_make(
+    SOURCE_PATH "${SOURCE_PATH}"
+    AUTOCONFIG
+    OPTIONS
+        --host=aarch64-unknown-linux-gnueabi --with-pic --disable-binaries # no example programs (GPL, require libogg)
+)
+endif()
+
 vcpkg_install_make()
 vcpkg_fixup_pkgconfig()
 
