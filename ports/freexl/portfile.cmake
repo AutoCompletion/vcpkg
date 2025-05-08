@@ -15,10 +15,20 @@ vcpkg_extract_source_archive(
         fix-pc-file.patch
 )
 
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+vcpkg_configure_make(
+    SOURCE_PATH "${SOURCE_PATH}"
+    AUTOCONFIG
+    OPTIONS
+        --host=aarch64-unknown-linux-gnueab
+)
+else()
 vcpkg_configure_make(
     SOURCE_PATH "${SOURCE_PATH}"
     AUTOCONFIG
 )
+endif()
+
 vcpkg_install_make()
 
 if(VCPKG_TARGET_IS_WINDOWS)

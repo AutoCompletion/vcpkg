@@ -59,6 +59,30 @@ if(NOT VCPKG_LIBRARY_LINKAGE STREQUAL "static")
                     -DONLY_SHARED_LIBS=ON)
 endif()
 
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+vcpkg_cmake_configure(
+    SOURCE_PATH "${SOURCE_PATH}"
+    DISABLE_PARALLEL_CONFIGURE
+    OPTIONS
+        -DCMAKE_CROSSCOMPILING_EMULATOR=/home/cloud/work/tools/vcpkg/vcpkg/ports/hdf5/hdf5emulator.sh
+        ${FEATURE_OPTIONS}
+        -DBUILD_TESTING=OFF
+        -DHDF5_BUILD_EXAMPLES=OFF
+        -DHDF5_INSTALL_DATA_DIR=share/hdf5/data
+        -DHDF5_INSTALL_CMAKE_DIR=share/hdf5
+        -DHDF_PACKAGE_NAMESPACE:STRING=hdf5::
+        -DHDF5_MSVC_NAMING_CONVENTION=OFF
+        -DSZIP_USE_EXTERNAL=ON
+        -DALLOW_UNSUPPORTED=${ALLOW_UNSUPPORTED}
+        -DH5_LDOUBLE_TO_LONG_SPECIAL_RUN=ON
+        -DH5_LONG_TO_LDOUBLE_SPECIAL_RUN=ON
+        -DH5_LDOUBLE_TO_LLONG_ACCURATE_RUN=ON
+        -DH5_LLONG_TO_LDOUBLE_CORRECT_RUN=ON
+        -DH5_DISABLE_SOME_LDOUBLE_CONV_RUN=ON
+    OPTIONS_RELEASE
+        -DCMAKE_DEBUG_POSTFIX= # For lib name in pkgconfig files
+)
+else()
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     DISABLE_PARALLEL_CONFIGURE
@@ -75,6 +99,7 @@ vcpkg_cmake_configure(
     OPTIONS_RELEASE
         -DCMAKE_DEBUG_POSTFIX= # For lib name in pkgconfig files
 )
+endif()
 
 vcpkg_cmake_install()
 vcpkg_copy_pdbs()

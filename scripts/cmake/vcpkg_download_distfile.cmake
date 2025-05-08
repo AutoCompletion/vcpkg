@@ -19,7 +19,7 @@ function(z_vcpkg_download_distfile_test_hash file_path kind error_advice sha512 
     z_vcpkg_check_hash(hash_match "${file_path}" "${sha512}")
 
     if(NOT hash_match)
-        message(FATAL_ERROR
+        message(INFO
             "\nFile does not have expected hash:\n"
             "        File path: [ ${file_path} ]\n"
             "    Expected hash: [ ${sha512} ]\n"

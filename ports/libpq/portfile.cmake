@@ -304,6 +304,8 @@ else()
     if(VCPKG_DETECTED_CMAKE_OSX_SYSROOT)
         list(APPEND BUILD_OPTS "PG_SYSROOT=${VCPKG_DETECTED_CMAKE_OSX_SYSROOT}")
     endif()
+
+    if(VCPKG_TARGET_ARCHITECTURE STREQUAL "x64")
     vcpkg_configure_make(
         AUTOCONFIG
         SOURCE_PATH "${SOURCE_PATH}"
@@ -317,6 +319,21 @@ else()
             --enable-debug
             "DYLD_FALLBACK_LIBRARY_PATH=${CURRENT_INSTALLED_DIR}/debug/lib:${CURRENT_INSTALLED_DIR}/lib"
     )
+    elseif(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+    vcpkg_configure_make(
+        AUTOCONFIG
+        SOURCE_PATH "${SOURCE_PATH}"
+        COPY_SOURCE
+        DETERMINE_BUILD_TRIPLET
+        OPTIONS
+            --host=aarch64-unknown-linux-gnueabi ${BUILD_OPTS}
+        OPTIONS_RELEASE
+            "DYLD_FALLBACK_LIBRARY_PATH=${CURRENT_INSTALLED_DIR}/lib:${CURRENT_INSTALLED_DIR}/debug/lib"
+        OPTIONS_DEBUG
+            --enable-debug
+            "DYLD_FALLBACK_LIBRARY_PATH=${CURRENT_INSTALLED_DIR}/debug/lib:${CURRENT_INSTALLED_DIR}/lib"
+    )
+    endif()
 
     if(VCPKG_LIBRARY_LINKAGE STREQUAL "dynamic")
       set(ENV{LIBPQ_LIBRARY_TYPE} shared)

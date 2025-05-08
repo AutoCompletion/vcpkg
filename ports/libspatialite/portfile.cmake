@@ -177,23 +177,45 @@ else()
     else()
         set(TARGET_ALIAS "")
     endif()
-    vcpkg_configure_make(
-        SOURCE_PATH "${SOURCE_PATH}"
-        AUTOCONFIG
-        DETERMINE_BUILD_TRIPLET
-        OPTIONS
-            ${TARGET_ALIAS}
-            ${FREEXL_OPTION}
-            ${GCP_OPTION}
-            ${GEOCALLBACKS_OPTION}
-            ${RTTOPO_OPTION}
-            "--disable-examples"
-            "--disable-minizip"
-        OPTIONS_DEBUG
-            "LIBS=${PKGCONFIG_LIBS_DEBUG} ${SYSTEM_LIBS}"
-        OPTIONS_RELEASE
-            "LIBS=${PKGCONFIG_LIBS_RELEASE} ${SYSTEM_LIBS}"
-    )
+
+    if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+        vcpkg_configure_make(
+            SOURCE_PATH "${SOURCE_PATH}"
+            AUTOCONFIG
+            DETERMINE_BUILD_TRIPLET
+            OPTIONS
+                --host=aarch64-unknown-linux-gnueabi
+                ${TARGET_ALIAS}
+                ${FREEXL_OPTION}
+                ${GCP_OPTION}
+                ${GEOCALLBACKS_OPTION}
+                ${RTTOPO_OPTION}
+                "--disable-examples"
+                "--disable-minizip"
+            OPTIONS_DEBUG
+                "LIBS=${PKGCONFIG_LIBS_DEBUG} ${SYSTEM_LIBS}"
+            OPTIONS_RELEASE
+                "LIBS=${PKGCONFIG_LIBS_RELEASE} ${SYSTEM_LIBS}"
+        )
+    else()
+        vcpkg_configure_make(
+            SOURCE_PATH "${SOURCE_PATH}"
+            AUTOCONFIG
+            DETERMINE_BUILD_TRIPLET
+            OPTIONS
+                ${TARGET_ALIAS}
+                ${FREEXL_OPTION}
+                ${GCP_OPTION}
+                ${GEOCALLBACKS_OPTION}
+                ${RTTOPO_OPTION}
+                "--disable-examples"
+                "--disable-minizip"
+            OPTIONS_DEBUG
+                "LIBS=${PKGCONFIG_LIBS_DEBUG} ${SYSTEM_LIBS}"
+            OPTIONS_RELEASE
+                "LIBS=${PKGCONFIG_LIBS_RELEASE} ${SYSTEM_LIBS}"
+        )
+    endif()
 
     # automake adds the basedir of the generated config to `DEFAULT_INCLUDES`,
     # but libspatialite uses `#include <spatialite/gaiaconfig.h>`.
