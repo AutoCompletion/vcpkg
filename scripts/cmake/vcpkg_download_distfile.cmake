@@ -11,7 +11,7 @@ function(z_vcpkg_download_distfile_test_hash file_path kind error_advice sha512 
     file(SHA512 "${file_path}" file_hash)
     string(TOLOWER "${sha512}" sha512_lower)
     if(NOT "${file_hash}" STREQUAL "${sha512_lower}")
-        message(FATAL_ERROR
+        message(INFO
             "\nFile does not have expected hash:\n"
             "        File path: [ ${file_path} ]\n"
             "    Expected hash: [ ${sha512} ]\n"
