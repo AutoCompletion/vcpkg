@@ -1,6 +1,8 @@
 set(GDK_PIXBUF_VERSION 2.42)
 set(GDK_PIXBUF_PATCH 8)
 
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 vcpkg_from_gitlab(
     GITLAB_URL https://gitlab.gnome.org/
     OUT_SOURCE_PATH SOURCE_PATH

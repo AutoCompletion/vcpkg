@@ -1,4 +1,5 @@
 set(FONTCONFIG_VERSION 2.14.0)
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 
 vcpkg_from_gitlab(
     GITLAB_URL https://gitlab.freedesktop.org

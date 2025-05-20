@@ -1,5 +1,6 @@
 
 set(VERSION 1.10.2)
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 
 vcpkg_download_distfile(ARCHIVE
     URLS "https://download.gnome.org/sources/graphene/1.10/graphene-${VERSION}.tar.xz"

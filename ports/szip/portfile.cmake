@@ -1,4 +1,6 @@
 set(SZIP_VERSION "2.1.1")
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 vcpkg_download_distfile(ARCHIVE
     URLS "https://support.hdfgroup.org/ftp/lib-external/szip/${SZIP_VERSION}/src/szip-${SZIP_VERSION}.tar.gz"
     FILENAME "szip-${SZIP_VERSION}.tar.gz"

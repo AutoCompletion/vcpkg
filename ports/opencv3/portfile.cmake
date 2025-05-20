@@ -148,7 +148,7 @@ if("contrib" IN_LIST FEATURES)
       PATCHES
         0007-fix-hdf5.patch
   )
-  set(BUILD_WITH_CONTRIB_FLAG "-DOPENCV_EXTRA_MODULES_PATH=${CONTRIB_SOURCE_PATH}/modules")
+  set(BUILD_WITH_CONTRIB_FLAG "-DOPENCV_EXTRA_MODULES_PATH=/home/cloud/work/workspace/Unreal/UnrealEngines/UE_5_1/Engine/Plugins/Runtime/OpenCV/Source/ThirdParty/OpenCV/UnrealModules\;${CONTRIB_SOURCE_PATH}/modules")
 
   vcpkg_download_distfile(OCV_DOWNLOAD
     URLS "https://raw.githubusercontent.com/opencv/opencv_3rdparty/8afa57abc8229d611c4937165d20e2a2d9fc5a12/face_landmark_model.dat"

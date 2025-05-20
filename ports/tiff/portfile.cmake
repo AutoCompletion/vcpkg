@@ -1,4 +1,5 @@
 set(LIBTIFF_VERSION 4.4.0)
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 
 vcpkg_from_gitlab(
     GITLAB_URL https://gitlab.com

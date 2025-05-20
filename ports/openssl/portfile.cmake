@@ -12,6 +12,7 @@ It can be installed on alpine systems via apk add linux-headers.]]
 endif()
 
 set(OPENSSL_VERSION 3.0.5)
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 
 if (VCPKG_TARGET_IS_WINDOWS AND NOT VCPKG_TARGET_IS_UWP)
     set(OPENSSL_PATCHES "${CMAKE_CURRENT_LIST_DIR}/windows/flags.patch")

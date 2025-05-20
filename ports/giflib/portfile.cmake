@@ -1,4 +1,5 @@
 set(GIFLIB_VERSION 5.2.1)
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 
 set(EXTRA_PATCHES "")
 if (VCPKG_TARGET_IS_WINDOWS)

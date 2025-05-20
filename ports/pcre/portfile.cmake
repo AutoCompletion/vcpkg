@@ -1,4 +1,6 @@
 set(PCRE_VERSION 8.45)
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 set(EXPECTED_SHA 71f246c0abbf356222933ad1604cab87a1a2a3cd8054a0b9d6deb25e0735ce9f40f923d14cbd21f32fdac7283794270afcb0f221ad24662ac35934fcb73675cd)
 set(PATCHES
         # Fix CMake Deprecation Warning concerning OLD behavior for policy CMP0026
