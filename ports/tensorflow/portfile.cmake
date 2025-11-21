@@ -1,3 +1,5 @@
+#vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 set(TF_LIB_SUFFIX "")
 set(TF_PORT_SUFFIX "")
 set(TF_INCLUDE_DIRS "\${TENSORFLOW_INSTALL_PREFIX}/include")

@@ -1,3 +1,5 @@
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 string(REPLACE "." "_" curl_version "curl-${VERSION}")
 
 vcpkg_from_github(

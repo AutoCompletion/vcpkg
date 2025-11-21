@@ -11,6 +11,8 @@ On Alpine:
     apk add autoconf automake libtool"
 )
 
+#vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 vcpkg_download_distfile(ALSA_VERSION_SCRIPT_PATCH
     URLS https://github.com/alsa-project/alsa-lib/commit/2a736a0d2543f206fd2653aaae8a08a4c42eb917.diff?full_index=1
     FILENAME alsa-version-script-2a736a.patch

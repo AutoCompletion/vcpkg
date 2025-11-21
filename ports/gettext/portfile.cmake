@@ -9,6 +9,8 @@
 # - configuration cache
 # - using preinstalled gettext-libintl
 # - skipping some subdirs
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 set(VCPKG_BUILD_TYPE release)
 set(VCPKG_POLICY_EMPTY_PACKAGE enabled)
 

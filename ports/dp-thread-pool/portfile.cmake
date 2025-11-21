@@ -1,3 +1,5 @@
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 set(VCPKG_BUILD_TYPE release)
 
 vcpkg_from_github(

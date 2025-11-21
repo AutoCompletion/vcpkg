@@ -1,3 +1,5 @@
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 vcpkg_download_distfile(distfile
     URLS https://www.libssh.org/files/0.10/libssh-${VERSION}.tar.xz
     FILENAME libssh-${VERSION}.tar.xz
