@@ -85,6 +85,9 @@ if(VCPKG_HOST_IS_WINDOWS)
     # dumpbin detection fails with autoconf 2.72
     set(ENV{WANT_AUTOCONF} 2.71)
 endif()
+
+set(ENV{CURRENT_VCPKG_PORT} "${PORT}")
+
 vcpkg_configure_make(
     SOURCE_PATH "${SOURCE_PATH}"
     AUTOCONFIG

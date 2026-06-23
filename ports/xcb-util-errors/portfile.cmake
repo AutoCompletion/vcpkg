@@ -19,10 +19,16 @@ vcpkg_find_acquire_program(PYTHON3)
 get_filename_component(PYTHON3_DIR "${PYTHON3}" DIRECTORY)
 vcpkg_add_to_path("${PYTHON3_DIR}")
 
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+    list(APPEND BUILD_OPTS --host=aarch64-unknown-linux-gnueabi)
+endif()
+
 vcpkg_configure_make(
     SOURCE_PATH "${SOURCE_PATH}"
     AUTOCONFIG
     COPY_SOURCE
+    OPTIONS
+        ${BUILD_OPTS}
 )
 
 vcpkg_install_make()

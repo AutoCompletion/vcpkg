@@ -1,3 +1,5 @@
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 # The latest ref in branch stable
 set(ref 31e19f92f00c7003fa115047ce50978bc98c3a0d)
 

@@ -1,4 +1,7 @@
 # Don't use vcpkg_from_github as the archive is much bigger than the headers only archive
+
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 vcpkg_download_distfile(ARCHIVE
     URLS "https://github.com/GPUOpen-LibrariesAndSDKs/AMF/releases/download/v${VERSION}/AMF-headers-v${VERSION}.tar.gz"
     FILENAME "AMF-headers-v${VERSION}.tar.gz"

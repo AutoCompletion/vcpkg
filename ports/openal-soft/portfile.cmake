@@ -45,6 +45,8 @@ if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
     set(ALSOFT_CPUEXT_NEON ON)
 endif()
 
+set(ENV{CURRENT_VCPKG_PORT} ${PORT})
+
 vcpkg_find_acquire_program(PKGCONFIG)
 
 vcpkg_cmake_configure(

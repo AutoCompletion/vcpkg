@@ -8,9 +8,15 @@ vcpkg_from_gitlab(
     HEAD_REF master
 )
 
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+    list(APPEND BUILD_OPTS --host=aarch64-unknown-linux-gnueabi)
+endif()
+
 vcpkg_configure_make(
     SOURCE_PATH "${SOURCE_PATH}"
     AUTOCONFIG
+    OPTIONS
+        ${BUILD_OPTS}
 )
 
 vcpkg_install_make()

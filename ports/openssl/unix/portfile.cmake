@@ -1,3 +1,5 @@
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 if (VCPKG_TARGET_IS_LINUX)
     message(NOTICE [[
 openssl requires Linux kernel headers from the system package manager.

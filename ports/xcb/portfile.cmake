@@ -22,6 +22,10 @@ if(VCPKG_TARGET_IS_WINDOWS)
     set(OPTIONS --disable-dependency-tracking)
 endif()
 
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+    list(APPEND OPTIONS --host=aarch64-unknown-linux-gnueabi)
+endif()
+
 vcpkg_find_acquire_program(PYTHON3)
 get_filename_component(PYTHON3_DIR "${PYTHON3}" DIRECTORY)
 file(TO_NATIVE_PATH "${PYTHON3_DIR}" PYTHON3_DIR_NATIVE)

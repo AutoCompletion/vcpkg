@@ -10,7 +10,7 @@
     {
       "name": "vcpkg-cmake",
       "host": true,
-      "platform": "windows & !mingw"
+      "platform": "linux | (windows & !mingw)"
     }
   ]
 }

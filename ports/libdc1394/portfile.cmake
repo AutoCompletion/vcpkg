@@ -3,7 +3,7 @@ vcpkg_from_sourceforge(
     REPO libdc1394/libdc1394-2
     REF "${VERSION}"
     FILENAME "libdc1394-${VERSION}.tar.gz"
-    SHA512 0d0b1861612f7c69753af7109ef226ea4e550353222e02663dfaac3fa8f456b94c2dd2579cac840047a42bac97692da436f10be3def1fa29109de05c1e871257
+    SHA512 aace8ef46d06a23c3ae45edd26b30a9cb0eb714523707ed80795e7bf32dc1334ce47c1ea5362d524188fd99796c9bdbe2d2439028053b85d3acf0c3edebb1130
     PATCHES
         fix-macosx.patch
 )

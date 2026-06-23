@@ -15,9 +15,15 @@ vcpkg_from_gitlab(
 file(TOUCH "${SOURCE_PATH}/m4/dummy")
 set(ENV{ACLOCAL} "aclocal -I \"${CURRENT_INSTALLED_DIR}/share/xorg/aclocal/\"")
 
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+    list(APPEND BUILD_OPTS --host=aarch64-unknown-linux-gnueabi)
+endif()
+
 vcpkg_configure_make(
     SOURCE_PATH "${SOURCE_PATH}"
     AUTOCONFIG
+    OPTIONS
+        ${BUILD_OPTS}
 )
 
 vcpkg_install_make()

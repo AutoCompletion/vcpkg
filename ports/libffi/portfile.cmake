@@ -1,3 +1,5 @@
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 vcpkg_download_distfile(ARCHIVE
     URLS "https://github.com/libffi/libffi/releases/download/v${VERSION}/libffi-${VERSION}.tar.gz"
     FILENAME "libffi-${VERSION}.tar.gz"
@@ -39,10 +41,15 @@ if(VCPKG_DETECTED_CMAKE_C_COMPILER_ID STREQUAL "MSVC")
     endif()
 endif()
 
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+    list(APPEND BUILD_OPTS --host=aarch64-unknown-linux-gnueabi)
+endif()
+
 vcpkg_make_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     LANGUAGES C CXX ASM
     OPTIONS
+        ${BUILD_OPTS}
         --enable-portable-binary
         --disable-docs
         --disable-multi-os-directory

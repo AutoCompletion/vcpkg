@@ -53,7 +53,7 @@
     },
     "amd-amf": {
       "description": "Enable support for the AMD AMF plugins",
-      "supports": "windows",
+      "supports": "windows | linux",
       "dependencies": [
         "amd-amf",
         {

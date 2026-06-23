@@ -1,3 +1,5 @@
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO cisco/openh264
@@ -29,9 +31,16 @@ elseif(VCPKG_TARGET_IS_WINDOWS)
     vcpkg_list(APPEND additional_binaries "gas-preprocessor.pl = ['${gaspreprocessor}']")
 endif()
 
+set(ENV{CURRENT_VCPKG_PORT} "${PORT}")
+
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "x64")
+    #list(APPEND BUILD_OPTS "-Dcpp_flag=\"-stdlib=libc++ -L/home/cloud/work/workspace/Unreal/UnrealEngines/UE_5_5/Engine/Source/ThirdParty/Unix/LibCxx/lib/Unix/x86_64-unknown-linux-gnu -lc++ -lc++abi\"")
+endif()
+
 vcpkg_configure_meson(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS
+        ${BUILD_OPTS}
         -Dtests=disabled
     ADDITIONAL_BINARIES
         ${additional_binaries}

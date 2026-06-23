@@ -19,6 +19,11 @@ if(VCPKG_TARGET_IS_WINDOWS)
     string(APPEND VCPKG_C_FLAGS "/showIncludes ")
     string(APPEND VCPKG_CXX_FLAGS "/showIncludes ")
 endif()
+
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+    list(APPEND OPTIONS --host=aarch64-unknown-linux-gnueabi)
+endif()
+
 vcpkg_configure_make(
     SOURCE_PATH ${SOURCE_PATH}
     AUTOCONFIG

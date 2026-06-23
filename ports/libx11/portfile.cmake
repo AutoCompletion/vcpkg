@@ -66,10 +66,16 @@ if(VCPKG_TARGET_IS_OSX)
     set(ENV{LC_ALL} C)
 endif()
 vcpkg_find_acquire_program(PERL)
+
+if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+    list(APPEND BUILD_OPTS --host=aarch64-unknown-linux-gnueabi)
+endif()
+
 vcpkg_configure_make(
     SOURCE_PATH "${SOURCE_PATH}"
     AUTOCONFIG
     OPTIONS
+        ${BUILD_OPTS}
         ${OPTIONS}
 )
 
